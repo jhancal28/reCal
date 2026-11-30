@@ -4,9 +4,9 @@ Detecting lidar-camera calibration drift from normal driving data.
 
 ![Lidar edges vs. camera edges at three calibrations](docs/what_the_score_sees.png)
 
-When a robotaxi clips a curb or gets bumped, its lidar and cameras can shift by a fraction of a degree. That is enough to throw off perception but too small to see. The usual fix is to pull the car and recalibrate it at a depot, even when nothing actually moved.
+A self-driving car's lidar and cameras have to agree on where things are. Vibration, potholes, heat, or a repair that wasn't quite right can shift a sensor by a fraction of a degree. That is enough to throw off perception but too small to see, and between scheduled calibrations nobody is checking.
 
-ReCal tries to answer the question from data the car already collects. The camera sees edges where brightness changes (white above). The lidar sees edges where distance jumps (red). When the two sensors are aligned, those edges overlap. When one has moved, they drift apart. ReCal scores the overlap, and a drop in that score means something shifted.
+ReCal checks continuously, using data the car already collects. The camera sees edges where brightness changes (white above). The lidar sees edges where distance jumps (red). When the two sensors are aligned, those edges overlap. When one has moved, they drift apart. ReCal scores the overlap, and a drop in that score means something shifted.
 
 ## Results
 
